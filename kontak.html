@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kontak & Pemesanan - Poliban DigiCraft Studio</title>
+    
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
@@ -14,7 +16,6 @@
         <div class="container">
             <h1>Poliban DigiCraft Studio</h1>
             <p>Solusi Transformasi Bisnis Digital Anda di Banjarmasin</p>
-            <link rel="stylesheet" href="style.css">
             <hr>
             <nav>
                 <a href="index.html">Beranda</a> |
@@ -41,19 +42,19 @@
 
                             <div class="form-group">
                                 <label for="nama_lengkap">Nama Lengkap / Instansi: <span
-                                        class="required"></span>*</label>
+                                        class="required">*</span></label>
                                 <input type="text" id="nama_lengkap" name="nama_lengkap"
                                     placeholder="Contoh : Kinanti Nur Azmi Putri" size="40" required>
                             </div>
 
                             <div class="form-group">
-                                <label for="email_pemesan">Alamat Email Aktif: <span class="required"></span>*</label>
+                                <label for="email_pemesan">Alamat Email Aktif: <span class="required">*</span></label>
                                 <input type="email" id="email_pemesan" name="email_pemesan"
                                     placeholder="nama@domain.com" size="40" required>
                             </div>
 
                             <div class="form-group">
-                                <label for="no_whatsapp">Nomor Whatsapp / HP : <span class="required"></span>*</label>
+                                <label for="no_whatsapp">Nomor Whatsapp / HP : <span class="required">*</span></label>
                                 <input type="tel" id="no_whatsapp" name="no_whatsapp" placeholder="081234567890"
                                     required>
                             </div>
@@ -90,6 +91,24 @@
                                     <option value="Custom">Konsultasi Custom Project</option>
                                 </select>
                             </div>
+                            
+                            <!-- FITUR BARU: DYNAMIC INPUT DENGAN TOMBOL TAMBAH -->
+                            <div class="form-group">
+                                <label>Link Website Acuan / Referensi Desain Anda :</label>
+                                <p style="font-size: 0.86 rem; color: #666; margin-bottom: 8px;">
+                                    Punya contoh website yang anda sukai? Klik tombol tambah jika memiliki lebih
+                                    dari 1 tautan acuan   
+                                </p>
+                                    <!-- Wadah penampung elemen inputan yang ditambahkan JS -->
+                                    <div id="wadah-referensi">
+                                        <div class="dynamic-input-row" id="referensi-row-1">
+                                             <input type="url" name="referensi_link[]"
+                                                placeholder="[Link Bermasalah akan di hapus]" class="input-dynamic">
+                                         </div>
+                                    </div>
+                                <!-- Tombol Pemicu Javascript tambah Inputlink()-->
+                                <button type="button" class="btn-tambah" onclick="tambahInputLink()">+ Tambah Link Acuan Lain</button>
+                            </div>
 
                             <div class="form-group">
                                 <label>Layanan Tambahan (Add-Ons):</label><br>
@@ -97,17 +116,17 @@
                                     <label class="checkbox-item">
                                         <input type="checkbox" id="addon_seo" name="addons[]" value="SEO Optimization">Optimasi SEO On-page (+ Rp. 500.000)
                                     </label>
-
+                                    
                                     <label class="checkbox-item">
                                         <input type="checkbox" id="addon_express" name="addons[]" value="Express Delivery">Pengerjaan kilat 3 Hari (+ Rp 750.000)
                                     </label>
-
+                                    
                                     <label class="checkbox-item">
                                         <input type="checkbox" id="addon_content" name="addons[]" value="Content Writing">Penulisan Konten Artikel & Copywriting (+ Rp 400.000)
                                     </label>
                                 </div>
                             </div>
-
+                            
                             <div class="form-group">
                                 <label for="target_selesai">Estimasi Target Selesai:</label><br>
                                 <input type="date" id="target_selesai" name="target_selesai">
@@ -118,11 +137,15 @@
                                 <textarea name="detail_pesan" id="detail_pesan" rows="6" cols="50"
                                     placeholder="Tuliskan gambaran singkat mengenai proyek yang Anda inginkan.."></textarea>
                             </div>
+
+
                         </fieldset>
 
-                        <!-- Tombol Aksi -->
-                        <button type="submit" class="btn-primary">Kirim Pemesanan Sekarang</button>
-                        <button type="reset" class="btn-secondary">Formulir</button>
+                        <!-- TOMBOL AKSI -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Kirim Pemesanan Sekarang</button>
+                            <button type="reset" class="btn-secondary">Bersihkan Sekarang</button>
+                        </div>
                     </form>
                 </div>
 
@@ -137,7 +160,7 @@
 
                     <h4>Lokasi Studio di Google Maps:</h4>
                     <iframe
-                        src="https://maps.google.com/maps?q=Politeknik%20Negeri%20Banjarmasin&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                        src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d5010.143580793876!2d114.579355413!3d-3.29568851!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2de423a88047ba6b:0x8f5abfaddfe5a2d7!2spoliteknik%20negeri%20banjarmasin!5e0!3m2!1sen!2sid!4v1792488690927!5m2!1sen!2sid"
                         width="100%" height="250" frameborder="0" style="border:0;" allowfullscreen="">
                     </iframe>
                 </section>
@@ -150,6 +173,8 @@
         <p align="center">&copy; 2026 Poliban DigiCraft Studio - Hak Cipta Dilindungi Undang-Undang.</p>
     </footer>
 
+    <!-- SCRIPT JS TARUH DI PALING BAWAH -->
+    <script src="script.js"></script>
 </body>
 
 </html>

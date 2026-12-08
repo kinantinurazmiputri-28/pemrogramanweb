@@ -11,7 +11,6 @@
     --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.08);
     --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.15);
     --transition-fast: all 0.3s ease;
-
 }
 
 /* 2. CSS RESET */
@@ -42,17 +41,17 @@ header {
     color: var(--white);
     padding: 25px 0;
     text-align: center;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
+
 header h1 {
     font-size: 2rem;
     margin-bottom: 5px;
-
 }
 
 header p {
     font-size: 0.95rem;
-    opacity: 0.5;
+    opacity: 0.7;
     margin-bottom: 15px;
 }
 
@@ -75,7 +74,7 @@ nav a:hover, nav a.active {
     font-weight: bold;
 }
 
-/* 5. Main Content */
+/* 5. MAIN CONTENT */
 main {
     padding: 40px 0;
 }
@@ -98,29 +97,37 @@ main {
     margin-bottom: 30px;
 }
 
-/* 7. CARD GRID */
+/* 6. CARD GRID - Biar Otomatis 3 Kolom */
 .card-grid {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 25px;
     justify-content: center;
+    max-width: 1000px;
+    margin: 0 auto;
 }
 
-/* 8. CARD */
+/* Responsive: Kalau di HP jadi 1 kolom */
+@media (max-width: 768px) {
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 7. CARD UMUM */
 .card {
     background-color: var(--white);
     border-radius: 10px;
     box-shadow: var(--shadow-soft);
     overflow: hidden;
-    flex: 1 1 300px;
-    max-width: 340px;
     display: flex;
     flex-direction: column;
-    transform: var(--transition-fast);
-    border: 1px solid var(--border-color);
+    transition: var(--transition-fast);
+    border: 1px solid var(--border-color); /* Garis dasar buat semua kartu */
 }
 
-.card-hover {
+/* Efek Hover */
+.card:hover {
     transform: translateY(-8px);
     box-shadow: var(--shadow-hover);
 }
@@ -150,6 +157,7 @@ main {
     margin-bottom: 15px;
 }
 
+/* Video Container */
 .video-container {
     position: relative;
     padding-bottom: 56.25%;
@@ -167,10 +175,10 @@ main {
     border: 0;
 }
 
+/* 8. KARTU HARGA (PRICING CARD) */
 .pricing-card {
     text-align: center;
     position: relative;
-
 }
 
 .badge {
@@ -210,6 +218,7 @@ main {
     content: "✔";
     color: var(--primary-color);
     font-weight: bold;
+    margin-right: 8px;
 }
 
 .btn-primary {
@@ -230,13 +239,14 @@ main {
     background-color: var(--primary-dark);
 }
 
+/* KHUSUS KARTU YANG DI-HIGHLIGHT (FEATURED) */
 .pricing-card.featured {
-    border: 2px solid var(--primary-color);
+    border: 2px solid var(--primary-color); /* Garis tebel warna teal */
     transform: scale(1.03);
 }
 
 .pricing-card.featured:hover {
-    transform: scale(1.1) translateY(-8px);
+    transform: scale(1.05) translateY(-8px);
 }
 
 .badge-featured {
@@ -244,16 +254,21 @@ main {
     color: var(--white);
 }
 
+/* FOOTER */
 footer {
     background-color: var(--secondary-color);
     color: var(--white);
     text-align: center;
     padding: 20px 0;
-    margin-bottom: 40px;
+    margin-bottom: 0;
     font-size: 0.85rem;
 }
 
-/* 1. WADAH DUA KOLOM (Layout Form & Info Studio) */
+/* ==========================================
+   HALAMAN KONTAK (FORM & INFO STUDIO)
+   ========================================== */
+
+/* Wadah Dua Kolom */
 .contact-wrapper {
     display: flex;
     flex-wrap: wrap;
@@ -261,7 +276,7 @@ footer {
     align-items: flex-start;
 }
 
-/* 2. KOLOM KIRI: KARTU FORMULIR PEMESANAN */
+/* Kolom Kiri: Kartu Formulir */
 .contact-form-card,
 .contact-from-crad {
     flex: 2 1 500px;
@@ -273,7 +288,6 @@ footer {
     border: 1px solid var(--border-color);
 }
 
-/* Penataan Fieldset & Legend */
 .form-fieldset {
     border: 1px solid var(--border-color);
     border-radius: 8px;
@@ -289,7 +303,6 @@ footer {
     font-size: 1.05rem;
 }
 
-/* Grup Form & Label */
 .form-group {
     margin-bottom: 18px;
 }
@@ -307,7 +320,6 @@ footer {
     font-weight: bold;
 }
 
-/* Penataan Input Teks, Select, Date, dan Textarea */
 .form-group input[type="text"],
 .form-group input[type="email"],
 .form-group input[type="tel"],
@@ -322,12 +334,9 @@ footer {
     border-radius: 6px;
     background-color: var(--white);
     color: var(--secondary-color);
-    background-color: var(--white);
-    color: var(--secondary-color);
     transition: var(--transition-fast);
 }
 
-/* Efek Highlight saat Input Diklik/Fokus */
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
@@ -336,7 +345,6 @@ footer {
     box-shadow: 0 0 0 3px rgba(0, 128, 128, 0.15);
 }
 
-/* Penataan Radio Button & Checkbox */
 .radio-group,
 .checkbox-group {
     margin-top: 8px;
@@ -364,7 +372,6 @@ footer {
     cursor: pointer;
 }
 
-/* Tombol Aksi (Kirim & Reset) */
 .form-actions {
     display: flex;
     gap: 15px;
@@ -387,7 +394,7 @@ footer {
     background-color: #d0d0d0;
 }
 
-/* 3. KOLOM KANAN: KARTU INFORMASI STUDIO & PETA */
+/* Kolom Kanan: Info Studio & Peta */
 .contact-info-card {
     flex: 1 1 320px;
     background-color: var(--primary-color);
@@ -437,11 +444,60 @@ footer {
     line-height: 1.5;
 }
 
-/* Wadah Google Maps */
 .map-container {
     border-radius: 8px;
     overflow: hidden;
     margin-top: 10px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-    line-height: 0; /* Menghilangkan gap bawah iframe */
+    line-height: 0;
+}
+
+/* ==========================================
+   TAMBAHAN JS FORM DINAMIS (KONTAK)
+   ========================================== */
+
+.dynamic-input-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: center;
+}
+
+.input-dynamic {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.btn-tambah {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border: 1px dashed #2e7d32;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: var(--transition-fast);
+}
+
+.btn-tambah:hover {
+    background-color: #c8e6c9;
+}
+
+.btn-hapus {
+    background-color: #ffebee;
+    color: #c62828;
+    border: 1px solid #ef9a9a;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.btn-hapus:hover {
+    background-color: #ffcdd2;
 }

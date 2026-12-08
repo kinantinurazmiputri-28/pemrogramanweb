@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Katalog Produk &amp; Portofolio - Poliban DigiCraft Studio</title>
+    <title>Katalog Produk & Portofolio - Poliban DigiCraft Studio</title>
+    
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -75,7 +76,8 @@
                             <li>Formulir Kontak Pemesanan</li>
                             <li>Integrasi Chat Whatsapp</li>
                         </ul>
-                        <a href="kontak.html" class="btn-primary">Pesan Paket</a>
+                        <a href="kontak.html" class="btn-primary" 
+                        onclick="pesanPaket('Landing_Page_Silver', 'Rp 1.500.000')">Pesan Paket</a>
                     </div>
                 </article>
 
@@ -90,7 +92,8 @@
                             <li>Optimalisasi SEO Dasar</li>
                             <li>Galeri Produk Dinamis</li>
                         </ul>
-                        <a href="kontak.html" class="btn-primary">Pesan Paket</a>
+                        <a href="kontak.html" class="btn-primary" 
+                        onclick="pesanPaket('Website_Bisnis_Gold', 'Rp 3.500.000')">Pesan Paket</a>
                     </div>
                 </article>
 
@@ -105,7 +108,8 @@
                             <li>Copywriting Dasar</li>
                             <li>Admin Kelola Sosmed</li>
                         </ul>
-                        <a href="kontak.html" class="btn-primary">Pesan Paket</a>
+                        <a href="kontak.html" class="btn-primary" 
+                        onclick="pesanPaket('Sosmed_Bronze', 'Rp 1.000.000')">Pesan Paket</a>
                     </div>
                 </article>
 
@@ -120,18 +124,47 @@
                             <li>Riset Hashtag &amp; Copywriting</li>
                             <li>Admin Kelola Sosmed</li>
                         </ul>
-                        <a href="kontak.html" class="btn-primary">Pesan Paket</a>
+                        <a href="kontak.html" class="btn-primary" 
+                        onclick="pesanPaket('Sosmed_Premium', 'Rp 2.500.000')">Pesan Paket</a>
                     </div>
                 </article>
 
             </div>
         </section>
+        <section class="section" style="background:#fff; padding:25px; border-radius:10px; border:1px solid #e0e0e0; max-width:600px; margin:30px auto;">
+    <h3 style="text-align:center; margin-bottom:15px;">Simulasi Estimasi Biaya Layanan</h3>
+    
+    <div class="form-group">
+        <label for="pilihan-paket">Pilihan Paket Dasar:</label>
+        <select id="pilihan-paket">
+            <option value="">-- Pilih Paket Dasar --</option>
+            <option value="1500000">Landing Page Silver (Rp 1.500.000)</option>
+            <option value="3000000">Website Bisnis Gold (Rp 3.000.000)</option>
+            <option value="5000000">Paket Platinum Full (Rp 5.000.000)</option>
+        </select>
+    </div>
 
+    <div class="form-group">
+        <label for="layanan-tambahan">Kecepatan Pengerjaan / Add-Ons:</label>
+        <select id="layanan-tambahan">
+            <option value="0">Standar (Normal - Rp 0)</option>
+            <option value="500000">Optimasi SEO On-Page (+ Rp 500.000)</option>
+            <option value="750000">Pengerjaan Kilat Express (+ Rp 750.000)</option>
+        </select>
+    </div>
+
+    <button type="button" class="btn-primary" style="width:100%; cursor:pointer;" onclick="hitungEstimasi()">Hitung Total Estimasi</button>
+
+    <p style="margin-top:15px; text-align:center; font-size:1.1rem;">
+        Perkiraan Total: <strong id="hasil-estimasi">Rp 0</strong>
+    </p>
+</section>
     </main>
 
     <footer>
         <p align="center">&copy; 2026 Poliban DigiCraft Studio - Hak Cipta Dilindungi Undang-Undang</p>
     </footer>
 
+    <script src="script.js"></script>
 </body>
 </html>
